@@ -70,17 +70,23 @@ df_merged['patient_sat_score_on_20'].mean().round(2)
 #%% Average waiting time of patients
 df_merged['patient_waittime'].mean().round(2)
 
+<<<<<<< HEAD
 #%% Exporting tables of technical analysis to an Excel file
+=======
+#%%
+#Exporting tables of technical analysis to an Excel file
+
+>>>>>>> cc18835714b707610c51fe94ddb9c819bc260342
 dict_technical_analysis={
     "What is the number of lines and columns in our original datasets and in our final dataset ?": {
-        "Sales_MedicStore_part1.csv": df_sales1.shape,
-        "Sales_MedicStore_part2.csv": df_sales2.shape,
-        "Mapping.xlsx": df_mapping.shape,
-        "Final Dataset": df_final.shape},
-    "What are the column names in the final dataset ?": df_final.columns,
-    "What are the top 5 lines of the final dataset ?": df_final.head(5),
-    "What are the last 5 lines of the final dataset ?": df_final.tail(5),
-    "What are the general statistics of the final dataset ?": df_final
+        "HospitalER-Part1.csv": df_ER1.shape,
+        "HospitalER-Part2.csv": df_ER2.shape,
+        "Mapping_Table_Hospital.xlsx": df_mapping.shape,
+        "Final Dataset": df_merged.shape},
+    "What are the column names in the final dataset ?": df_merged.columns,
+    "What are the top 5 lines of our dataset ?": df_merged.head(5),
+    "What are the last 5 lines of our dataset ?": df_merged.tail(5),
+    "Make a general statistical description of all the dataset ?": df_merged.describe(include='all')
 }
 df_technical_analysis= pd.DataFrame(list(dict_technical_analysis.items()), columns=['Question', 'Answer'])
 df_technical_analysis.to_excel("../data/Technical_Analysis_Results.xlsx", index=False)
@@ -88,11 +94,11 @@ df_technical_analysis
 
 #%%
 dict_business_analysis={
-    "What is the number of orders ?": df_final["Order ID"].nunique(),
-    "What is the total sales amount ?": total_sales,
-    "What are the top 3 customers by number of purchases by quantity ?": df_final["Customer Name"].value_counts().head(3).to_dict(),
-    "What is the total Sales for France ?": Sales_France,
-    "How much does the total Sales for France represent compare to the total global Sales ?": Sales_France_percentage
+    "How many visits were there at the hospital ?": df_merged['patient_id'].nunique(),
+    "How many visits per gender (M / F) do we have at the hospital ?": df_merged['patient_gender'].value_counts(),
+    "What are the top 3 departments with the most number of visits ?": df_merged['department_referral'].value_counts().head(3),
+    "What is the average satisfaction of the patient ?": df_merged['patient_sat_score_on_20'].mean().round(2),
+    "What is the average waiting time of the patient ?": df_merged['patient_waittime'].mean().round(2)
 }
 df_business_analysis= pd.DataFrame(list(dict_business_analysis.items()), columns=['Question', 'Answer'])
 df_business_analysis.to_excel("../data/Business_Analysis_Results.xlsx", index=False)
