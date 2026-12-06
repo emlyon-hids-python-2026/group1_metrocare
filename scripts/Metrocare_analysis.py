@@ -6,15 +6,15 @@ import pandas as pd
 df_ER1 = pd.read_csv("../data/HospitalER-Part1.csv",sep=";")
 df_ER1
 
-# %% Loading the 2nd dataset
+#%% Loading the 2nd dataset
 df_ER2 = pd.read_csv("../data/HospitalER-Part2.csv",sep=";")
 df_ER2
 
-# %% Loading the mapping dataset
+#%% Loading the mapping dataset
 df_mapping = pd.read_excel("../data/Mapping_Table_Hospital.xlsx")
 df_mapping
 
-# %% Combining the two ER datasets
+#%% Combining the two ER datasets
 df_ER = pd.concat([df_ER1, df_ER2])
 df_ER  # verification of concatenation
 
