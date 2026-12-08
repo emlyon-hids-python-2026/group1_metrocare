@@ -66,10 +66,10 @@ df_merged["patient_gender"].value_counts()
 df_merged["department_referral"].value_counts().head(3)
 
 # %% Average satisfaction of patients
-df_merged["patient_sat_score_on_20"].mean().round(2)
+round(df_merged["patient_sat_score_on_20"].mean(), 2)
 
 # %% Average waiting time of patients
-df_merged["patient_waittime"].mean().round(2)
+round(df_merged["patient_waittime"].mean(), 2)
 
 # %% Exporting tables of technical analysis to an Excel file
 dict_technical_analysis = {
@@ -103,14 +103,12 @@ dict_business_analysis = {
     ]
     .value_counts()
     .head(3),
-    "What is the average satisfaction of the patient ?": df_merged[
-        "patient_sat_score_on_20"
-    ]
-    .mean()
-    .round(2),
-    "What is the average waiting time of the patient ?": df_merged["patient_waittime"]
-    .mean()
-    .round(2),
+    "What is the average satisfaction of the patient ?": round(
+        df_merged["patient_sat_score_on_20"].mean(), 2
+    ),
+    "What is the average waiting time of the patient ?": round(
+        df_merged["patient_waittime"].mean(), 2
+    ),
 }
 df_business_analysis = pd.DataFrame(
     list(dict_business_analysis.items()), columns=["Question", "Answer"]
