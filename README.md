@@ -127,21 +127,21 @@ The app opens in the browser at `http://localhost:8501`. Upload the two CSV file
   <tr>
     <td align="center">
       <a href="https://github.com/Constance-detaillac">
-        <img src="https://github.com/Constance-detaillac.png?size=100" width="100" alt="Constance"/><br/>
+        <img src="https://wsrv.nl/?url=github.com/Constance-detaillac.png&w=100&h=100&fit=cover&mask=circle" width="100" alt="Constance"/><br/>
         <b>Constance Bartouilh de Taillac</b>
       </a><br/>
       <sub>constance.bartouilh@edu.em-lyon.com</sub>
     </td>
     <td align="center">
       <a href="https://github.com/imouchlidi">
-        <img src="https://github.com/imouchlidi.png?size=100" width="100" alt="Ioanna"/><br/>
+        <img src="https://wsrv.nl/?url=github.com/imouchlidi.png&w=100&h=100&fit=cover&mask=circle" width="100" alt="Ioanna"/><br/>
         <b>Ioanna Mouchlidi</b>
       </a><br/>
       <sub>ioanna.mouchlidi@edu.em-lyon.com</sub>
     </td>
     <td align="center">
       <a href="https://github.com/kiriously">
-        <img src="https://github.com/kiriously.png?size=100" width="100" alt="Kirishana"/><br/>
+        <img src="https://wsrv.nl/?url=github.com/kiriously.png&w=100&h=100&fit=cover&mask=circle" width="100" alt="Kirishana"/><br/>
         <b>Kirishana Kiritharan</b>
       </a><br/>
       <sub>kirishana.kiritharan@edu.em-lyon.com</sub>
