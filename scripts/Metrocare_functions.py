@@ -15,6 +15,9 @@ from openpyxl.drawing.image import Image
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 OUTPUT_DIR = ROOT / "outputs"
+CONSOLIDATED_DIR = OUTPUT_DIR / "consolidated"
+ANALYSIS_DIR = OUTPUT_DIR / "analysis"
+GRAPHS_DIR = OUTPUT_DIR / "graphs"
 
 
 # --- Objective 1: consolidation ----------------------------------------------
@@ -167,12 +170,13 @@ def export_analysis(
 
 def main() -> None:
     """Run the whole pipeline: load, consolidate, analyse, export."""
-    OUTPUT_DIR.mkdir(exist_ok=True)
+    for folder in (CONSOLIDATED_DIR, ANALYSIS_DIR, GRAPHS_DIR):
+        folder.mkdir(parents=True, exist_ok=True)
 
     # Objective 1
     part1, part2, gender_mapping = load_data(DATA_DIR)
     df_final = consolidate(part1, part2, gender_mapping)
-    df_final.to_excel(OUTPUT_DIR / "metrocare_final.xlsx", index=False)
+    df_final.to_excel(CONSOLIDATED_DIR / "metrocare_final.xlsx", index=False)
 
     # Objective 2
     df_shapes = compute_shapes(
@@ -192,9 +196,9 @@ def main() -> None:
     )
 
     # Objectives 3 and 4
-    graphs = make_graphs(df_final, OUTPUT_DIR)
+    graphs = make_graphs(df_final, GRAPHS_DIR)
     export_analysis(
-        OUTPUT_DIR / "metrocare_analysis.xlsx",
+        ANALYSIS_DIR / "metrocare_analysis.xlsx",
         df_final,
         df_shapes,
         df_analysis,

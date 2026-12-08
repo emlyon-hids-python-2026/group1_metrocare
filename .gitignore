@@ -9,5 +9,11 @@ wheels/
 # Virtual environments
 .venv
 
+# Data: never in git
 data/*
 !data/.gitkeep
+
+# Outputs: only the graphs go to git
+outputs/*
+!outputs/.gitkeep
+!outputs/graphs/
