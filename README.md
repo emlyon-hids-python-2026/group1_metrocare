@@ -33,6 +33,8 @@ scripts/
   Metrocare_analysis.py     Exploration version of the analysis (cells)
   Metrocare_functions.py    Analysis pipeline organised in functions
 src/group1_metrocare/       Python package source
+tests/
+  test_pipeline.py          Unit tests of the pipeline
 Makefile                    Shortcuts for the commands below
 ```
 
@@ -61,6 +63,8 @@ make install    # install dependencies
 make data       # download the data into data/
 make run        # run the analysis pipeline
 make app        # launch the Streamlit app
+make test       # run the unit tests
+make lint       # check the code with ruff
 ```
 
 Run `make help` to see all available commands. Without `make`, use the `uv` commands in the sections below.
@@ -106,19 +110,34 @@ The pipeline:
 
 ## Streamlit App
 
+**Online:** https://metrocare-group1.streamlit.app (deployed on Streamlit Community Cloud from this repository; every push to `main` updates it)
+
+**Locally:**
+
 ```bash
 uv run streamlit run app/app.py
 ```
-# TODO: publish it and fix this text
-The app opens in the browser at `http://localhost:8501`. Upload the two CSV files and the mapping table in the sidebar. The app consolidates the data, answers the business questions, shows interactive graphs, and lets you filter the visits (gender, department, year) and download the results. Stop it with `Ctrl + C` in the terminal.
+
+The app opens in the browser at `http://localhost:8501`. Stop it with `Ctrl + C` in the terminal.
+
+Upload the two CSV files and the mapping table in the sidebar. The app consolidates the data, answers the business questions, shows interactive graphs, and lets you filter the visits (gender, department, year) and download the results. It accepts any number of ER parts with the same columns.
+
+## Tests
+
+```bash
+uv run pytest
+```
+
+The tests in `tests/test_pipeline.py` check the consolidation (no line lost, missing departments, unknown gender codes) and the business answers on a small hand-made dataset.
 
 ## Main Dependencies
 
 - pandas
 - openpyxl
 - matplotlib
-- scikit-learn
 - streamlit
+- ruff
+- pytest (development only)
 - Jupyter / ipykernel
 
 ## Contributors
