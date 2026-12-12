@@ -1,7 +1,7 @@
 [project]
 name = "group1-metrocare"
 version = "0.1.0"
-description = "Add your description here"
+description = "Consolidation and analysis of the MetroCare emergency room data"
 readme = "README.md"
 authors = [
     { name = "Kirishana Kiritharan", email = "kirishana.kiritharan@edu.em-lyon.com" }
@@ -23,3 +23,14 @@ group1-metrocare = "group1_metrocare:main"
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/Metrocare_analysis.py" = ["B018"]

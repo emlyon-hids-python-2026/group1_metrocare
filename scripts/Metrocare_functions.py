@@ -18,7 +18,7 @@ OUTPUT_DIR = ROOT / "outputs"
 CONSOLIDATED_DIR = OUTPUT_DIR / "consolidated"
 ANALYSIS_DIR = OUTPUT_DIR / "analysis"
 GRAPHS_DIR = OUTPUT_DIR / "graphs"
-
+LONG_WAIT_MINUTES = 45  # a wait above this threshold counts as a long wait
 
 # --- Objective 1: consolidation ----------------------------------------------
 
@@ -102,6 +102,48 @@ def answer_business_questions(df: pd.DataFrame) -> dict[str, object]:
         ),
         "What is the average waiting time of the patients (min)": round(
             df["patient_waittime"].mean(), 2
+        ),
+    }
+
+
+def answer_focus_questions(df: pd.DataFrame) -> dict[str, object]:
+    """Focused subset: visits with a long wait, and how reliable the satisfaction score is."""
+    long_wait = df["patient_waittime"] > LONG_WAIT_MINUTES
+    long_visits = df[long_wait]
+    wait_per_department = df.groupby("department_referral")["patient_waittime"].mean()
+    visits_per_hour = pd.to_datetime(df["date"], format="%d/%m/%Y %H:%M").dt.hour
+    visits_per_hour = visits_per_hour.value_counts()
+
+    return {
+        "Share of visits waiting more than 30 min (%)": round(
+            (df["patient_waittime"] > 30).mean() * 100, 1
+        ),
+        f"How many visits waited more than {LONG_WAIT_MINUTES} min": int(
+            long_wait.sum()
+        ),
+        f"Share of visits waiting more than {LONG_WAIT_MINUTES} min (%)": round(
+            long_wait.mean() * 100, 1
+        ),
+        "Share of long waits without department referral (%)": round(
+            (long_visits["department_referral"] == "None").mean() * 100, 1
+        ),
+        "Average satisfaction of long waits (on 20)": round(
+            long_visits["patient_sat_score_on_20"].mean(), 2
+        ),
+        "Average satisfaction of short waits (on 20)": round(
+            df.loc[~long_wait, "patient_sat_score_on_20"].mean(), 2
+        ),
+        "How many long waits gave a satisfaction score": int(
+            long_visits["patient_sat_score_on_20"].notna().sum()
+        ),
+        "Share of visits without a satisfaction score (%)": round(
+            df["patient_sat_score_on_20"].isna().mean() * 100, 1
+        ),
+        "Average waiting time per department (min), lowest to highest": (
+            f"{wait_per_department.min():.1f} to {wait_per_department.max():.1f}"
+        ),
+        "Visits per hour of the day, lowest to highest": (
+            f"{visits_per_hour.min()} to {visits_per_hour.max()}"
         ),
     }
 
@@ -190,6 +232,7 @@ def main() -> None:
     dict_analysis = {
         "How many lines are exact duplicates": int(df_final.duplicated().sum()),
         **answer_business_questions(df_final),
+        **answer_focus_questions(df_final),
     }
     df_analysis = pd.DataFrame(
         list(dict_analysis.items()), columns=["Question", "Answer"]

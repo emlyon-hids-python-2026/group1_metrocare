@@ -19,6 +19,9 @@ run:  ## Run the analysis pipeline (exports to outputs/)
 app:  ## Launch the Streamlit app
 	uv run streamlit run app/app.py
 
+test:  ## Run the unit tests
+	uv run pytest
+
 lint:  ## Check code with ruff
 	uv run ruff check .
 
